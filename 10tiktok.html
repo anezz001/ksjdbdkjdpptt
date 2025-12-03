@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencarian TikTok Neon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+        
+        h1 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px #9d4edd, 0 0 20px #9d4edd, 0 0 30px #9d4edd;
+            letter-spacing: 1px;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px #9d4edd, 0 0 25px #9d4edd;
+        }
+        
+        .subtitle {
+            color: #c77dff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .search-container {
+            background: rgba(25, 20, 44, 0.8);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow:title: "Tutorial TikTok #3",
+                        author: "tutori 0 0 20px rgba(157, 78, 221, 0.5);
+            margin-bottom: 30px;
+            border: 1px solid #7b2cbf;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(40, 30, 70, 0.8);
+            border: 2px solid #7b2cbf;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            border-color: #9d4edd;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+        }
+        
+        .search-input::placeholder {
+            color: #a991d4;
+        }
+        
+        .search-button {
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.5);
+        }
+        
+        .search-button:hover {
+            background: linear-gradient(135deg, #9d4edd, #c77dff);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        .results-container {
+            display: none;
+            background: rgba(25, 20, 44, 0.8);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+            margin-bottom: 30px;
+            border: 1px solid #7b2cbf;
+        }
+        
+        .results-title {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #7b2cbf;
+            color: #e0aaff;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.7);
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .video-card {
+            background: rgba(40, 30, 70, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #7b2cbf;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.4);
+            border-color: #9d4edd;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #e0aaff;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 48px;
+        }
+        
+        .video-author {
+            color: #c77dff;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .video-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #a991d4;
+            margin-bottom: 15px;
+        }
+        
+        .video-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .watch-btn {
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            color: white;
+        }
+        
+        .watch-btn:hover {
+            background: linear-gradient(135deg, #9d4edd, #c77dff);
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.7);
+        }
+        
+        .audio-btn {
+            background: rgba(40, 30, 70, 0.8);
+            color: #e0aaff;
+            border: 1px solid #7b2cbf;
+        }
+        
+        .audio-btn:hover {
+            background: rgba(60, 40, 100, 0.8);
+            border-color: #9d4edd;
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 5px solid rgba(157, 78, 221, 0.3);
+            border-radius: 50%;
+            border-top-color: #9d4edd;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.5);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading p {
+            font-size: 1.2rem;
+            color: #e0aaff;
+            text-shadow: 0 0 10px rgba(157, 78, 221, 0.7);
+        }
+        
+        .error-message {
+            background: rgba(190, 49, 68, 0.2);
+            color: #ff8fa3;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #c9184a;
+            text-align: center;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #a991d4;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #a991d4;
+            font-size: 14px;
+            padding: 20px;
+            border-top: 1px solid #7b2cbf;
+        }
+        
+        .video-player {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .video-player video {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(157, 78, 221, 0.7);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #9d4edd;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎵</div>
+            <h1>Pencarian TikTok</h1>
+            <p class="subtitle">Cari dan temukan video TikTok favorit Anda</p>
+        </header>
+        
+        <div class="search-container">
+            <form class="search-form" id="searchForm">
+                <input type="text" class="search-input" id="searchQuery" placeholder="Masukkan kata kunci pencarian..." required>
+                <button type="submit" class="search-button"><i class="fas fa-search"></i> Cari</button>
+            </form>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+        
+        <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p>Mencari video TikTok...</p>
+        </div>
+        
+        <div class="results-container" id="resultsContainer">
+            <h2 class="results-title" id="resultsTitle">Hasil Pencarian</h2>
+            <div class="videos-grid" id="resultsList"></div>
+        </div>
+        
+        <footer>
+            <p>© anzmk 2025/2026 </p>
+        </footer>
+    </div>
+
+    <div class="video-player" id="videoPlayer">
+        <div class="video-container">
+            <button class="close-btn" id="closeVideo"><i class="fas fa-times"></i></button>
+            <video id="videoElement" controls></video>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchQuery').value.trim();
+            
+            if (query) {
+                searchTikTok(query);
+            }
+        });
+        
+        document.getElementById('closeVideo').addEventListener('click', function() {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoElement = document.getElementById('videoElement');
+            
+            videoElement.pause();
+            videoElement.src = '';
+            videoPlayer.style.display = 'none';
+        });
+        
+        function searchTikTok(query) {
+            // Tampilkan loading indicator
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            
+            // Buat URL API
+            const apiUrl = `https://api.zenzxz.my.id/api/search/tiktok?query=${encodeURIComponent(query)}`;
+            
+            // Lakukan request menggunakan fetch
+            fetch(apiUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Gagal mengambil data dari server');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Sembunyikan loading indicator
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                    
+                    // Tampilkan hasil
+                    displayResults(data, query);
+                })
+                .catch(error => {
+                    // Sembunyikan loading indicator
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                    
+                    // Tampilkan pesan error
+                    document.getElementById('errorMessage').textContent = 'Terjadi kesalahan: ' + error.message;
+                    document.getElementById('errorMessage').style.display = 'block';
+                });
+        }
+        
+        function displayResults(data, query) {
+            const resultsContainer = document.getElementById('resultsContainer');
+            const resultsList = document.getElementById('resultsList');
+            const resultsTitle = document.getElementById('resultsTitle');
+            
+            // Kosongkan hasil sebelumnya
+            resultsList.innerHTML = '';
+            
+            // Set judul hasil
+            resultsTitle.textContent = `Hasil pencarian untuk "${query}"`;
+            
+            // Periksa apakah ada hasil
+            if (!data || !data.data || data.data.length === 0) {
+                resultsList.innerHTML = '<div class="no-results"><i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px;"></i><p>Tidak ada hasil yang ditemukan untuk pencarian Anda.</p></div>';
+                resultsContainer.style.display = 'block';
+                return;
+            }
+            
+            // Tampilkan setiap video
+            data.data.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                
+                // Buat thumbnail
+                const thumbnail = document.createElement('img');
+                thumbnail.className = 'video-thumbnail';
+                thumbnail.src = video.cover || 'https://via.placeholder.com/300x200/4a1d96/ffffff?text=No+Image';
+                thumbnail.alt = video.title || 'Video TikTok';
+                
+                // Buat info video
+                const videoInfo = document.createElement('div');
+                videoInfo.className = 'video-info';
+                
+                const title = document.createElement('h3');
+                title.className = 'video-title';
+                title.textContent = video.title || 'Tanpa judul';
+                
+                const author = document.createElement('p');
+                author.className = 'video-author';
+                author.innerHTML = `<i class="fas fa-user"></i> ${video.author || 'Tidak diketahui'}`;
+                
+                const stats = document.createElement('div');
+                stats.className = 'video-stats';
+                
+                // Statistik video
+                const playCount = document.createElement('div');
+                playCount.innerHTML = `<i class="fas fa-play"></i> ${formatCount(video.play_count || 0)}`;
+                
+                const diggCount = document.createElement('div');
+                diggCount.innerHTML = `<i class="fas fa-heart"></i> ${formatCount(video.digg_count || 0)}`;
+                
+                const commentCount = document.createElement('div');
+                commentCount.innerHTML = `<i class="fas fa-comment"></i> ${formatCount(video.comment_count || 0)}`;
+                
+                // Gabungkan statistik
+                stats.appendChild(playCount);
+                stats.appendChild(diggCount);
+                stats.appendChild(commentCount);
+                
+                // Buat tombol aksi
+                const actions = document.createElement('div');
+                actions.className = 'video-actions';
+                
+                const watchBtn = document.createElement('button');
+                watchBtn.className = 'action-btn watch-btn';
+                watchBtn.innerHTML = '<i class="fas fa-play"></i> Lihat Video';
+                watchBtn.addEventListener('click', function() {
+                    playVideo(video.play || video.video_url || '');
+                });
+                
+                const audioBtn = document.createElement('button');
+                audioBtn.className = 'action-btn audio-btn';
+                audioBtn.innerHTML = '<i class="fas fa-volume-up"></i> Audio';
+                audioBtn.addEventListener('click', function() {
+                    playAudio(video.music || video.music_info || '');
+                });
+                
+                // Gabungkan tombol aksi
+                actions.appendChild(watchBtn);
+                actions.appendChild(audioBtn);
+                
+                // Gabungkan semua elemen
+                videoInfo.appendChild(title);
+                videoInfo.appendChild(author);
+                videoInfo.appendChild(stats);
+                videoInfo.appendChild(actions);
+                
+                videoCard.appendChild(thumbnail);
+                videoCard.appendChild(videoInfo);
+                
+                resultsList.appendChild(videoCard);
+            });
+            
+            // Tampilkan container hasil
+            resultsContainer.style.display = 'block';
+        }
+        
+        function playVideo(videoUrl) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoElement = document.getElementById('videoElement');
+            
+            if (videoUrl) {
+                videoElement.src = videoUrl;
+                videoPlayer.style.display = 'flex';
+                videoElement.play();
+            } else {
+                alert('URL video tidak tersedia');
+            }
+        }
+        
+        function playAudio(audioInfo) {
+            // Untuk demo, kita akan menampilkan alert dengan info audio
+            // Dalam implementasi nyata, Anda akan memutar audio
+            if (audioInfo) {
+                alert(`Memutar audio: ${typeof audioInfo === 'object' ? audioInfo.title || 'Audio TikTok' : audioInfo}`);
+            } else {
+                alert('Informasi audio tidak tersedia');
+            }
+        }
+        
+        function formatCount(count) {
+            if (count >= 1000000) {
+                return (count / 1000000).toFixed(1) + 'M';
+            } else if (count >= 1000) {
+                return (count / 1000).toFixed(1) + 'K';
+            }
+            return count;
+        }
+        
+        // Contoh data untuk demo jika API tidak tersedia
+        function loadSampleData() {
+            const sampleData = {
+                data: [
+                    {
+                        title: "Video TikTok Keren #1",
+                        author: "user123",
+                        cover: "https://placehold.co/300x200/7b2cbf/ffffff?text=TikTok+Video",
+                        play_count: 1500000,
+                        digg_count: 85000,
+                        comment_count: 3200,
+                        play: "https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4",
+                        music: "Lagu Trend - Artist"
+                    },
+                    {
+                        title: "Video Lucu TikTok #2",
+                        author: "funny_user",
+                        cover: "https://placehold.co/300x200/9d4edd/ffffff?text=TikTok+Funny",
+                        play_count: 2300000,
+                        digg_count: 120000,
+                        comment_count: 5800,
+                        play: "https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4",
+                        music: "Sound Lucu - Creator"
+                    },
+                    {
+                        title: "Tutorial TikTok #3",
+                        author: "tutorial_pro",
+                        cover: "https://placehold.co/300x200/5a189a/ffffff?text=TikTok+Tutorial",
+                        play_count: 850000,
+                        digg_count: 45000,
+                        comment_count: 2100,
+                        play: "https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4",
+                        music: "Music Background - Artist"
+                    }
+                ]
+            };
+            
+            displayResults(sampleData, "contoh");
+        }
+        
+        // Untuk demo, tampilkan data contoh saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            // loadSampleData(); // Uncomment baris ini untuk melihat contoh data
+        });
+    </script>
+</body>
+</html>
